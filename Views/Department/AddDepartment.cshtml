@@ -1,0 +1,36 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model hospital.Models.Department
+    <div class="container mt-5">
+    <h2>@(Model.DepartmentID == 0 ? "Add Department" : "Edit Department")</h2>
+    <h4 class="text-success">@TempData["DepartmentMsg"]</h4>
+        @* <h2 class="mb-4">Add Department</h2> *@
+    <form asp-action="Save" method="post">
+        <input type="hidden" asp-for="DepartmentID" />
+            <div class="mb-3">
+            <label for="departmentName" asp-for="DepartmentName" class="form-label">Department Name</label>
+            <input type="text" class="form-control" asp-for="DepartmentName" placeholder="Enter Department Name" required>
+            </div>
+
+            <div class="mb-3">
+            <label for="description" asp-for="Description" class="form-label">Description</label>
+            <textarea class="form-control" asp-for="Description" rows="3" placeholder="Enter Description (optional)"></textarea>
+            </div>
+
+            <div class="mb-3 form-check">
+            <input type="checkbox" asp-for="IsActive"  class="form-check-input" id="isActive" checked>
+            <label class="form-check-label" asp-for="IsActive"  for="isActive">Is Active</label>
+            </div>
+
+             @* <div class="mb-3">
+                <label for="userId" class="form-label">User ID</label> 
+                 <input type="number" class="form-control" id="userId" placeholder="Enter User ID" required> 
+             </div>  *@
+
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <button type="reset" class="btn btn-secondary">Cancel</button>
+        </form>
+    </div>

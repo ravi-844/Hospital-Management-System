@@ -1,0 +1,126 @@
+﻿@* 
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+
+@{
+}
+<div class="container mt-5">
+    <h3 class="text-center mb-4">Hospital Management</h3>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Add Appointment</h5>
+            <p class="text-muted">Fill in the details below.</p>
+
+            <form>
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label for="datetime" class="form-label">Appointment Date & Time</label>
+                        <input type="datetime-local" class="form-control" id="datetime">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="department" class="form-label">Department</label>
+                        <select class="form-select" id="department">
+                            <option selected disabled>-- Select Department --</option>
+                            <option>Cardiology</option>
+                            <option>Neurology</option>
+                            <option>Orthopedics</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="doctor" class="form-label">Doctor</label>
+                        <select class="form-select" id="doctor">
+                            <option selected disabled>-- Select Doctor --</option>
+                            <option>Dr. Smith</option>
+                            <option>Dr. John</option>
+                            <option>Dr. Eva</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label for="patient" class="form-label">Patient</label>
+                        <select class="form-select" id="patient">
+                            <option selected disabled>-- Select Patient --</option>
+                            <option>Jane Doe</option>
+                            <option>Mark Lee</option>
+                            <option>David Kumar</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" rows="2" placeholder="Enter brief description"></textarea>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="remarks" class="form-label">Special Remarks</label>
+                        <textarea class="form-control" id="remarks" rows="2" placeholder="Enter any special remarks"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save</button>
+                <button type="reset" class="btn btn-secondary">Cancel</button>
+            </form>
+        </div>
+    </div>
+</div>
+ *@
+
+ @model hospital.Models.Appointment
+
+@{
+    ViewBag.Title = "Add/Edit Appointment";
+}
+
+<div class="container mt-4">
+    <h2>@(Model.AppointmentID == 0 ? "Add Appointment" : "Edit Appointment")</h2>
+
+    <form asp-action="Save" asp-controller="Appointment" method="post">
+        <input type="hidden" asp-for="AppointmentID" />
+
+        <div class="mb-3">
+            <label asp-for="DoctorID" class="form-label">Doctor</label>
+            <select asp-for="DoctorID" class="form-select" asp-items="ViewBag.Doctors">
+                <option disabled selected value="">-- Select Doctor --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PatientID" class="form-label">Patient</label>
+            <select asp-for="PatientID" class="form-select" asp-items="ViewBag.Patients">
+                <option disabled selected value="">-- Select Patient --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AppointmentDate" class="form-label">Appointment Date & Time</label>
+            <input asp-for="AppointmentDate" class="form-control" type="datetime-local" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AppointmentStatus" class="form-label">Status</label>
+            <input asp-for="AppointmentStatus" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="SpecialRemarks" class="form-label">Special Remarks</label>
+            <textarea asp-for="SpecialRemarks" class="form-control" rows="2"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="TotalConsultedAmount" class="form-label">Total Consulted Amount</label>
+            <input asp-for="TotalConsultedAmount" class="form-control" type="number" step="0.01" />
+        </div>
+
+        <button type="submit" class="btn btn-success">Save</button>
+        <a href="@Url.Action("Index", "Appointment")" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

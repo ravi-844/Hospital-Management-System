@@ -1,0 +1,106 @@
+﻿ @*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+   }
+@*  @model hospital.Models.DoctorDepartment
+<div class="container mt-5">
+    <h3 class="text-center mb-4">Hospital Management</h3>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Add Doctor Departments</h5> 
+            <h2>@(Model.DoctorID == 0 ? "Add Doctor" : "Edit Doctor")</h2>
+            <p class="text-muted">Assign a doctor to one or more departments.</p>
+
+            <form asp-action="Save" method="post">
+                <input type="hidden" asp-for="DoctorDepartmentID" />
+                <div class="mb-3">
+                    <label for="doctor" class="form-label">Doctor</label>
+                    <select class="form-select" asp-for="DoctorID" id="doctor" name="DoctorName">
+                        <option selected disabled>-- Select Doctor --</option>
+                        @foreach (var doctor in ViewBag.Doctors)
+                        {
+                            <option value="@doctor">@doctor</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Departments</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="cardiology">
+                        <label class="form-check-label" for="cardiology">Cardiology</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="neurology">
+                        <label class="form-check-label" for="neurology">Neurology</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="orthopedics">
+                        <label class="form-check-label" for="orthopedics">Orthopedics</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="demo1">
+                        <label class="form-check-label" for="demo1">ssssssssssss</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="test">
+                        <label class="form-check-label" for="test">test</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save</button>
+                <button type="reset" class="btn btn-secondary">Cancel</button>
+            </form>
+        </div>
+    </div>
+</div>   *@
+
+@model hospital.Models.DoctorDepartment
+@{
+    ViewBag.Title = "Add Doctor Departments";
+}
+
+<div class="container mt-5">
+    <h3 class="text-center mb-4">Hospital Management</h3>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2>@(Model.DoctorDepartmentID == 0 ? "Add DoctorDepartment" : "Edit DoctorDepartment")</h2>
+            <p class="text-muted">Assign a doctor to one or more departments.</p>
+
+            <form asp-action="Save" method="post">
+                <input type="hidden" asp-for="DoctorDepartmentID" />
+
+                <div class="mb-3">
+                    <label class="form-label">Doctor</label>
+                    <select class="form-select"  asp-for="DoctorID" name="DoctorID">
+                        <option selected disabled>-- Select Doctor --</option>
+                        @foreach (var doctor in ViewBag.Doctors)
+                        {
+                            <option value="@doctor.Value">@doctor.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Departments</label>
+                    
+                    @foreach (var dept in ViewBag.Departments)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="DepartmentIDs" value="@dept.Value" />
+                            <label class="form-check-label">@dept.Text</label>
+                        </div>
+                    }
+
+                 
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save</button>
+                <button type="reset" class="btn btn-secondary">Cancel</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,47 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model hospital.Models.Doctor
+<div class="container mt-5">
+    <h3 class="text-center mb-4">Hospital Management</h3>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2>@(Model.DoctorID == 0 ? "Add Doctor" : "Edit Doctor")</h2>
+            @* <h5 class="card-title">Doctor Information</h5> *@
+            <p class="text-muted">Fill in the details below.</p>
+            <h4 class="text-success">@TempData["DoctorMsg"]</h4>
+            <form asp-action ="Save" method="post">
+                <input type="hidden" asp-for="DoctorID" />
+                <div class="mb-3">
+                    <label for="name" asp-for="Name" class="form-label">Name</label>
+                    <input type="text" asp-for="Name"  class="form-control" id="name" placeholder="Enter doctor's name">
+                </div>
+
+                <div class="mb-3">
+                    <label for="phone" asp-for="Phone" class="form-label">Phone</label>
+                    <input type="tel" asp-for="Phone"  class="form-control" id="phone" placeholder="Enter phone number">
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" asp-for="Email" class="form-label">Email</label>
+                    <input type="email" asp-for="Email" class="form-control" id="email" placeholder="Enter email address">
+                </div>
+
+                <div class="mb-3">
+                    <label for="qualification" asp-for="Qualification" class="form-label">Qualification</label>
+                    <input type="text" asp-for="Qualification" class="form-control" id="qualification" placeholder="Enter qualification">
+                </div>
+
+                <div class="mb-3">
+                    <label for="specialization" asp-for="Specialization" class="form-label">Specialization</label>
+                    <input type="text" asp-for="Specialization" class="form-control" id="specialization" placeholder="Enter specialization">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save</button>
+                <button type="reset" class="btn btn-secondary">Cancel</button>
+            </form>
+        </div>
+    </div>
+</div>

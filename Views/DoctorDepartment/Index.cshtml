@@ -1,0 +1,33 @@
+﻿@model IEnumerable<hospital.Models.DoctorDepartment>
+
+<h3>Doctor - Department List</h3>
+<a asp-action="AddDoctordepartment" class="btn btn-primary mb-2">Add Mapping</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Doctor ID</th>
+            <th>Department ID</th>
+            <th>Created</th>
+            <th>Modified</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.DoctorID</td>
+                <td>@item.DepartmentID</td>
+                <td>@item.Created</td>
+                <td>@item.Modified</td>
+                <td>
+                    <a asp-action="AddDoctordepartment" asp-route-id="@item.DoctorDepartmentID">Edit</a>
+
+                    @* <a asp-action="AddDoctordepartment" asp-route-id="@item.DoctorDepartmentID" class="btn btn-warning btn-sm">Edit</a> *@
+                    <a asp-action="Delete" asp-route-id="@item.DoctorDepartmentID" class="btn btn-danger btn-sm" onclick="return confirm('Delete this?')">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
